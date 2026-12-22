@@ -1,0 +1,31 @@
+name: Bug
+description: Quelque chose ne marche pas comme prévu.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce qui se passe
+      description: Ce que vous avez vu, et ce que vous attendiez à la place.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pour le reproduire
+      placeholder: |
+        1. Se connecter en élève
+        2. Ouvrir une leçon
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [Authentification, Catalogue, Visionnage, Recherche, Interactions, Administration, Autre]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Captures ou journaux
+      description: Facultatif, mais ça aide beaucoup.

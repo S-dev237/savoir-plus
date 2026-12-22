@@ -1,0 +1,23 @@
+name: Tâche ou idée
+description: Une tâche d'un module, une amélioration ou un bonus.
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [Authentification, Catalogue, Visionnage, Recherche, Interactions, Administration, Bonus, Autre]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce qu'il faut faire
+      description: Le résultat attendu, et comment on saura que c'est fini.
+    validations:
+      required: true
+  - type: checkboxes
+    id: doing
+    attributes:
+      label: Qui s'en charge
+      options:
+        - label: Je compte ouvrir la pull request moi-même

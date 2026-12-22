@@ -1,0 +1,18 @@
+# La base MySQL de développement. Mots de passe publics : uniquement pour vos machines.
+name: savoir-plus
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: savoirplus
+      MYSQL_USER: savoirplus
+      MYSQL_PASSWORD: savoirplus
+      MYSQL_ROOT_PASSWORD: savoirplus-root
+    ports: ['127.0.0.1:3307:3306']
+    volumes: [database:/var/lib/mysql]
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-usavoirplus', '-psavoirplus']
+      interval: 3s
+      retries: 30
+volumes:
+  database:

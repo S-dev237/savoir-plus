@@ -1,0 +1,15 @@
+# Secrets : seuls les fichiers .env.example sont partagés
+.env
+.env.*
+!.env.example
+
+# Dépendances et builds
+node_modules/
+dist/
+target/
+
+# Éditeurs et système
+.idea/
+.vscode/
+*.iml
+.DS_Store
