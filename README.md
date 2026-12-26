@@ -57,7 +57,7 @@ Pour une autre base MySQL, définissez `DB_URL`, `DB_USER` et `DB_PASSWORD` avan
 | Visionnage | à attribuer |
 | Recherche | à attribuer |
 | Interactions | à attribuer |
-| Administration | à attribuer |
+| Administration | Fotsa |
 | Chef de projet et intégration | à attribuer |
 
 ## Contribuer
