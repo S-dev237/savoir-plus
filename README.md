@@ -56,7 +56,7 @@ Pour une autre base MySQL, définissez `DB_URL`, `DB_USER` et `DB_PASSWORD` avan
 | Catalogue | Karis et Muriel|
 | Visionnage | randy |
 | Recherche | à attribuer |
-| Interactions | à attribuer |
+| Interactions | D3imt |
 | Administration | à attribuer |
 | Chef de projet et intégration | à attribuer |
 
