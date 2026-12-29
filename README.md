@@ -10,6 +10,7 @@ Projet de groupe du TP de Programmation Web, niveau 4 (groupe IHM, 10 membres).
 | Front end | React (Vite), dans `frontend/` |
 | Back end | Spring Boot, dans `backend/` |
 | ORM | JPA (Hibernate) |
+| Migrations | Flyway |
 | Base de données | MySQL, lancée avec Docker |
 | Authentification | JWT : access token court, refresh token révocable |
 
@@ -39,6 +40,18 @@ Le front end envoie ses appels `/api/...` au back end. Pour vérifier que le bac
 
 Pour une autre base MySQL, définissez `DB_URL`, `DB_USER` et `DB_PASSWORD` avant de lancer le back end.
 
+## Modifier la base de données
+
+Les tables sont créées par **Flyway** au démarrage du back end, avec les scripts numérotés de
+`backend/src/main/resources/db/migration/`. Pour changer la base :
+
+1. Récupérez `master` et vérifiez que la table ou le champ n'existe pas déjà.
+2. Modifiez l'entité dans `backend/src/main/java/cm/savoirplus/donnees/` **et** ajoutez un nouveau script, par exemple
+   `V5__ajout_miniature.sql`. Ne changez jamais un script déjà fusionné : Flyway refuserait de démarrer.
+3. Commencez le message du commit par `[BASE]` et prévenez les modules qui utilisent la même table.
+
+Si une entité ne correspond pas aux tables, le back end refuse de démarrer et indique la colonne en cause.
+
 ## Comptes de test
 
 À compléter par le module Authentification :
@@ -56,8 +69,8 @@ Pour une autre base MySQL, définissez `DB_URL`, `DB_USER` et `DB_PASSWORD` avan
 | Catalogue | Karis et Muriel|
 | Visionnage | randy |
 | Recherche | à attribuer |
-| Interactions | à attribuer |
-| Administration | à attribuer |
+| Interactions | D3imt |
+| Administration | Fotsa |
 | Chef de projet et intégration | à attribuer |
 
 ## Contribuer

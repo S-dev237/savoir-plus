@@ -1,0 +1,413 @@
+/* --- Choix de la classe : une ligne par système éducatif */
+
+.catalogue {
+  gap: 32px;
+}
+
+.systemes {
+  display: grid;
+  gap: 28px;
+}
+
+.ligne-classes {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.ligne-classes h2 {
+  padding-top: 45px;
+  font-size: 20px;
+}
+
+/* Un cycle passe à la ligne quand ses classes n'ont plus la place : la base peut en contenir autant qu'elle veut. */
+.cycles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 4px;
+}
+
+.cycle {
+  flex: var(--classes) 1 calc(var(--classes) * 88px);
+  min-width: 0;
+}
+
+.cycle h3 {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--gris-texte);
+}
+
+.cycle ul {
+  display: grid;
+  grid-template-columns: repeat(var(--classes), minmax(0, 1fr));
+  gap: 4px;
+}
+
+.classe {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  margin-block: 10px;
+  padding: 4px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  background: var(--orange-clair);
+}
+
+.classe.est-ouverte {
+  min-height: 72px;
+  margin-block: 0;
+  font: 700 22px/1.1 var(--titres);
+  background: var(--orange);
+}
+
+.classe-notes {
+  display: grid;
+  gap: 2px;
+  font-size: 15px;
+}
+
+.classe-mienne {
+  font-weight: 600;
+}
+
+.classe-examen {
+  padding-right: 6px;
+  border-right: 4px solid var(--noir);
+  text-align: right;
+}
+
+/* --- Matières et chapitres de la classe ouverte */
+
+.niveau {
+  display: grid;
+  gap: 24px;
+}
+
+.lieu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding-top: 20px;
+  border-top: 2px solid var(--noir);
+  font-size: 18px;
+}
+
+.lieu > * + *::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 4px;
+  margin-right: 12px;
+  vertical-align: middle;
+  background: var(--orange);
+}
+
+.etapes,
+.etape-titre {
+  display: none;
+}
+
+.niveau-corps {
+  display: grid;
+  grid-template-columns: clamp(300px, 28%, 340px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.matiere {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px 8px 8px;
+  border-radius: var(--rayon);
+}
+
+.matiere .signe {
+  --signe: 40px;
+  padding: 5px;
+  border-radius: var(--rayon);
+  color: var(--noir);
+  background: #fff;
+}
+
+.matiere-nom {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.matiere-nombre {
+  font-size: 15px;
+  color: var(--gris-texte);
+  white-space: nowrap;
+}
+
+.choix-chapitre {
+  display: grid;
+  gap: 16px;
+}
+
+.choix-chapitre header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.chapitre {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  margin: 0 -16px;
+  padding: 11px 16px;
+  border-radius: var(--rayon);
+}
+
+.chapitre-numero,
+.chapitre-titre {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.chapitre-etat {
+  color: var(--gris-texte);
+}
+
+.chapitre-fil {
+  grid-column: 2 / -1;
+}
+
+.chapitre-ici {
+  background: var(--orange);
+}
+
+.chapitre-ici .chapitre-etat {
+  font-weight: 600;
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .classe:not(.est-ouverte):hover {
+    background: #ffc099;
+  }
+
+  .matiere:hover,
+  .chapitre:not(.chapitre-ici):hover {
+    background: var(--survol);
+  }
+
+  .chapitre-ici:hover .chapitre-titre {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 900px) {
+  .matiere.est-ouverte {
+    color: #fff;
+    background: var(--noir);
+  }
+
+  .est-ouverte .matiere-nombre {
+    color: #fff;
+  }
+}
+
+/* --- Téléphone : une étape à la fois */
+
+@media (max-width: 899px) {
+  .catalogue-titre {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .etape-classe .niveau,
+  .etape-matiere .choix-classe,
+  .etape-chapitre .choix-classe,
+  .etape-matiere .choix-chapitre,
+  .etape-chapitre .choix-matiere,
+  .lieu {
+    display: none;
+  }
+
+  .etape-titre {
+    display: block;
+    margin-bottom: 20px;
+    font: 700 32px/1.1 var(--titres);
+    letter-spacing: -0.022em;
+  }
+
+  .systemes {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 32px 16px;
+    align-items: start;
+  }
+
+  .ligne-classes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ligne-classes h2 {
+    padding: 0;
+    font-size: 22px;
+  }
+
+  .cycles,
+  .cycle ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .cycles {
+    gap: 16px;
+  }
+
+  .cycle h3 {
+    margin-bottom: 6px;
+  }
+
+  .cycle li {
+    display: grid;
+  }
+
+  .classe,
+  .classe.est-ouverte {
+    grid-area: 1 / 1;
+    place-items: center start;
+    min-height: 52px;
+    margin: 0;
+    padding: 4px 12px;
+    font: 600 18px/1.2 var(--titres);
+  }
+
+  .classe-notes {
+    display: contents;
+    font-size: 14px;
+  }
+
+  .classe-mienne {
+    grid-area: 1 / 1;
+    place-self: center end;
+    padding-right: 10px;
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  .classe-examen {
+    margin-top: 4px;
+    padding: 4px 0 6px;
+    border-top: 4px solid var(--noir);
+    border-right: 0;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .etapes {
+    position: sticky;
+    z-index: 4;
+    top: 56px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px 0 8px;
+    background: #fff;
+  }
+
+  .etapes > * {
+    display: grid;
+    grid-template-rows: 14px auto;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .etapes > *::before {
+    content: '';
+    height: 8px;
+    background: var(--orange-clair);
+  }
+
+  .etapes .faite::before {
+    background: var(--orange);
+  }
+
+  .etapes [aria-current]::before {
+    height: 14px;
+    background: var(--orange);
+  }
+
+  .etapes [aria-current] {
+    font-weight: 700;
+  }
+
+  .niveau-corps {
+    display: block;
+  }
+
+  .matiere {
+    min-height: 64px;
+    padding: 8px 0;
+    border-bottom: 2px solid var(--trait);
+    border-radius: 0;
+  }
+
+  .chapitre {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 4px 8px;
+    padding: 14px 16px;
+  }
+
+  .chapitre-etat {
+    grid-column: 2;
+  }
+
+  .chapitre-fil {
+    margin-top: 6px;
+  }
+}
+
+/* --- Petit ordinateur : le menu reste, la place manque pour tout mettre sur une ligne */
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ligne-classes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .ligne-classes h2 {
+    padding: 0;
+  }
+
+  .niveau-corps {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .matiere {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 0 12px;
+  }
+
+  .matiere .signe {
+    grid-row: span 2;
+  }
+
+  .chapitre {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+
+  .chapitre-etat {
+    grid-column: 2;
+  }
+}

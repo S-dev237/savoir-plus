@@ -1,0 +1,57 @@
+.accueil {
+  gap: 48px;
+}
+
+.accueil section {
+  display: grid;
+  gap: 24px;
+}
+
+.tes-matieres {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 4px 48px;
+}
+
+.tes-matieres a {
+  --signe: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 2px solid var(--trait);
+}
+
+.tes-matieres a > span {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+
+.tes-matieres-nom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+.tes-matieres-nom > :first-child {
+  font: 600 20px/1.2 var(--titres);
+}
+
+@media (hover: hover) {
+  .tes-matieres a:hover {
+    border-top-color: var(--noir);
+  }
+}
+
+@media (max-width: 899px) {
+  .accueil {
+    gap: 40px;
+  }
+
+  .tes-matieres a {
+    --signe: 40px;
+  }
+}
