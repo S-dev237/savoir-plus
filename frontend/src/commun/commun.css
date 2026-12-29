@@ -1,0 +1,599 @@
+/* Le cadre des pages et les composants communs. Une seule rupture : 900 px. */
+
+.invisible,
+.aller-au-contenu:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.aller-au-contenu:focus {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 12px 16px;
+  color: #fff;
+  background: var(--noir);
+}
+
+.page-corps {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  align-items: start;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1680px;
+  padding: 16px 32px 72px 20px;
+}
+
+/* --- Barre du haut */
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+  padding: 12px 32px;
+}
+
+.entete-logo {
+  padding: 8px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 28px/1 var(--titres);
+  letter-spacing: -0.03em;
+}
+
+.entete-titre {
+  display: none;
+}
+
+.entete-outils,
+.entete-compte,
+.economie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.entete-outils {
+  gap: 20px;
+}
+
+.entete-compte,
+.economie {
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: var(--rayon);
+}
+
+.economie {
+  gap: 10px;
+  border: 0;
+  background: none;
+}
+
+.economie-court {
+  display: none;
+}
+
+.interrupteur {
+  width: 40px;
+  height: 22px;
+  padding: 3px;
+  border: 2px solid var(--noir);
+  border-radius: 11px;
+}
+
+.interrupteur::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--noir);
+}
+
+[aria-pressed='true'] .interrupteur {
+  background: var(--orange);
+}
+
+[aria-pressed='true'] .interrupteur::before {
+  margin-left: 18px;
+}
+
+.bouton-icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon);
+  background: none;
+}
+
+/* --- Menus */
+
+.menu-lateral {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  padding: 16px 12px 24px 20px;
+  overflow-y: auto;
+}
+
+.menu-lateral h2 {
+  margin: 28px 12px 8px;
+  font: 600 16px/1.3 'Radio Canada Variable', sans-serif;
+  letter-spacing: 0;
+}
+
+.menu-lien {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: var(--rayon);
+}
+
+.menu-lien.active {
+  font-weight: 700;
+  background: var(--survol);
+}
+
+.menu-matiere > span {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+}
+
+.menu-bas {
+  display: none;
+}
+
+/* --- Liens et boutons */
+
+.lien {
+  color: var(--orange-texte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--rayon);
+  font-weight: 600;
+  color: #fff;
+  background: var(--noir);
+}
+
+.discret {
+  color: var(--gris-texte);
+}
+
+.titre-lecon {
+  font: 600 18px/1.25 var(--titres);
+  letter-spacing: -0.01em;
+}
+
+/* --- Le fil : chaque segment est une leçon ou un chapitre */
+
+.fil {
+  --epaisseur: 6px;
+  --epaisseur-courant: 14px;
+  --repere: 26px;
+  --repere-large: 4px;
+  --plein: var(--orange);
+  --vide: var(--orange-clair);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: var(--epaisseur-courant);
+}
+
+.fil-petite {
+  --epaisseur: 4px;
+  --epaisseur-courant: 8px;
+  --repere: 16px;
+  --repere-large: 3px;
+  gap: 3px;
+}
+
+.fil-grande {
+  --epaisseur: 12px;
+  --epaisseur-courant: 26px;
+  --repere: 48px;
+  --repere-large: 8px;
+  gap: 8px;
+}
+
+.fil-orange {
+  --plein: #fff;
+  --vide: var(--orange-vide);
+}
+
+.fil-segment {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 3px;
+  height: var(--epaisseur);
+  background: var(--vide);
+}
+
+.fil-segment.est-courant {
+  height: var(--epaisseur-courant);
+}
+
+.fil-vu {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--part);
+  background: var(--plein);
+}
+
+.fil-repere {
+  position: absolute;
+  top: 50%;
+  left: var(--part);
+  width: var(--repere-large);
+  height: var(--repere);
+  background: var(--noir);
+  transform: translate(-50%, -50%);
+}
+
+.fil-vertical {
+  flex-direction: column;
+  height: 100%;
+}
+
+.fil-vertical .fil-segment {
+  width: var(--epaisseur);
+  height: auto;
+}
+
+.fil-vertical .est-courant {
+  width: var(--epaisseur-courant);
+}
+
+.fil-vertical .fil-vu {
+  inset: 0 0 auto;
+  width: auto;
+  height: var(--part);
+}
+
+.fil-vertical .fil-repere {
+  top: var(--part);
+  left: 50%;
+  width: var(--repere);
+  height: var(--repere-large);
+}
+
+/* --- Images et signes */
+
+.signe {
+  width: var(--signe, 28px);
+  height: var(--signe, 28px);
+}
+
+.signe .accent {
+  stroke: var(--orange);
+}
+
+.vignette {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--orange-pale);
+}
+
+.vignette img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vignette-signe {
+  --signe: 40%;
+  display: grid;
+  place-items: center;
+}
+
+.vignette-signe .signe {
+  height: auto;
+}
+
+/* --- Cartes de leçon */
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(200px, calc((100% - 72px) / 4)), 1fr));
+  gap: 32px 24px;
+}
+
+.carte {
+  display: flex;
+  align-items: start;
+}
+
+.carte-lien,
+.carte-image,
+.carte-texte {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.carte-lien {
+  gap: 10px;
+}
+
+.carte-image {
+  gap: 6px;
+}
+
+.carte-texte {
+  gap: 3px;
+}
+
+.etat-lecon.finie,
+.etat-lecon.commencee {
+  font-weight: 600;
+}
+
+/* --- Fil d'Ariane */
+
+.ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 20px;
+}
+
+.ariane li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ariane li + li::before {
+  content: '';
+  width: 16px;
+  height: 4px;
+  background: var(--orange);
+}
+
+.ariane a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Chargement, vide, erreur */
+
+.attente {
+  display: grid;
+  gap: 20px;
+}
+
+.attente-grille {
+  grid-template-columns: repeat(auto-fill, minmax(max(200px, calc((100% - 72px) / 4)), 1fr));
+  gap: 32px 24px;
+}
+
+.attente-bloc {
+  display: grid;
+  gap: 10px;
+  animation: attente 1.6s ease-in-out infinite;
+}
+
+.attente-bloc > span {
+  height: 16px;
+  border-radius: var(--rayon);
+  background: var(--trait);
+}
+
+.attente-lignes .attente-image {
+  display: none;
+}
+
+.attente-grille .attente-image {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.attente-texte.court {
+  width: 45%;
+}
+
+@keyframes attente {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attente-bloc {
+    animation: none;
+  }
+}
+
+.message,
+.vide {
+  display: grid;
+  gap: 20px;
+  max-width: 560px;
+  font-size: 19px;
+}
+
+.vide h2 {
+  font-size: 36px;
+}
+
+.vide-fil {
+  display: grid;
+  grid-template-columns: 3fr 2fr 4fr 2fr;
+  gap: 8px;
+}
+
+.vide-fil span {
+  height: 12px;
+  background: var(--orange-clair);
+}
+
+@media (hover: hover) {
+  .menu-lien:hover,
+  .bouton-icone:hover,
+  .entete-compte:hover,
+  .economie:hover {
+    background: var(--survol);
+  }
+
+  .bouton:hover {
+    background: #3a3633;
+  }
+
+  .carte-lien:hover .titre-lecon,
+  .ariane a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
+
+/* --- Téléphone et petite tablette */
+
+@media (max-width: 899px) {
+  .page-corps {
+    display: block;
+  }
+
+  .menu-lateral,
+  .avec-titre .entete-logo,
+  .economie-long,
+  .entete-compte span {
+    display: none;
+  }
+
+  .page {
+    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+
+  main {
+    gap: 32px;
+    padding: 8px 16px 40px;
+  }
+
+  .entete {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    gap: 8px;
+    height: 56px;
+    padding: 6px 8px 6px 16px;
+    background: #fff;
+  }
+
+  .entete.avec-titre {
+    padding-left: 4px;
+  }
+
+  .entete-titre {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    font: 600 18px/1.15 var(--titres);
+  }
+
+  .entete-outils {
+    flex: none;
+    gap: 0;
+  }
+
+  .economie-court {
+    display: inline;
+  }
+
+  .entete-compte {
+    justify-content: center;
+    width: 44px;
+  }
+
+  .menu-bas {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 2px solid var(--noir);
+    background: #fff;
+  }
+
+  .menu-bas a {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    min-height: 60px;
+    font-size: 14px;
+  }
+
+  .menu-bas .active {
+    font-weight: 700;
+    box-shadow: inset 0 6px var(--orange);
+  }
+
+  .ariane {
+    display: none;
+  }
+
+  .grille,
+  .attente-grille {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .carte-lien,
+  .attente-grille .attente-bloc {
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .attente-grille .attente-image {
+    grid-row: span 2;
+  }
+
+  .carte .titre-lecon {
+    font-size: 17px;
+  }
+
+  .vide h2 {
+    font-size: 30px;
+  }
+}

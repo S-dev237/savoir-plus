@@ -1,16 +1,92 @@
+@import '@fontsource-variable/radio-canada';
+@import '@fontsource-variable/radio-canada-big';
+
 :root {
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1a1a1a;
-  background: #fafafa;
+  --orange: #f65e00;
+  --orange-clair: #ffd3b5;
+  --orange-pale: #ffe6d6;
+  --orange-vide: #ffa66e; /* partie non vue d'un fil posé sur l'orange */
+  --orange-texte: #b84300; /* assez foncé pour être lu sur du blanc */
+  --noir: #161412;
+  --gris-texte: #5c5855;
+  --trait: #e4e3e2;
+  --survol: #f3f2f1;
+  --rayon: 4px;
+  --titres: 'Radio Canada Big Variable', 'Segoe UI', sans-serif;
+
+  font-family: 'Radio Canada Variable', 'Segoe UI', sans-serif;
+  font-size: 100%;
+  line-height: 1.45;
+  color: var(--noir);
+  background: #fff;
 }
 
-body {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
   margin: 0;
 }
 
-.accueil {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--titres);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 44px);
+}
+
+h2 {
+  font-size: 26px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  flex: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--noir);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.secours {
+  padding-top: 72px;
+}
+
+main:focus {
+  outline: none;
 }
