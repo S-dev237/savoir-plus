@@ -8,7 +8,9 @@ import './commun.css'
 // nom : titre de l'onglet. menuMatieres : ajoute au menu les matières de la classe.
 export default function Page({ nom, titre, retour, menuMatieres = false, className = '', children }) {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="page">

@@ -97,7 +97,7 @@ function Lecons({ lecons }) {
               <Fil segments={[lecon]} courant={courante ? 0 : -1} vertical />
             </span>
             <div className="lecon-bloc">
-              <Link to={`/lecons/${lecon.id}`}>
+              <Link to={`/lecons/${lecon.id}`} state={{ lecon }}>
                 <Vignette miniature={lecon.miniature} matiere={lecon.matiere} />
                 <span className="lecon-textes">
                   <span className={`lecon-etat${lecon.terminee || courante ? '' : ' discret'}`}>
@@ -111,7 +111,7 @@ function Lecons({ lecons }) {
                 </span>
               </Link>
               {courante && (
-                <Link className="bouton" to={`/lecons/${lecon.id}`}>
+                <Link className="bouton" to={`/lecons/${lecon.id}`} state={{ lecon }}>
                   Reprendre à {horloge(lecon.positionS)}
                 </Link>
               )}
