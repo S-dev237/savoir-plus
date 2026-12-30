@@ -3,6 +3,7 @@
   width: min(100%, 1120px);
   justify-self: center;
   padding: clamp(18px, 3.5vw, 44px);
+  transform: translateX(-3cm);
 }
 
 .visionnage-lecon {
@@ -114,6 +115,7 @@
 @media (max-width: 600px) {
   .visionnage-page {
     padding: 16px 16px 28px;
+    transform: none;
   }
 
   .visionnage-lecon {
