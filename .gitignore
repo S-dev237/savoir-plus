@@ -13,3 +13,7 @@ target/
 .vscode/
 *.iml
 .DS_Store
+
+# Documents
+/Répartition_des_tâches_–_Projet_de_programmation_web_Savoir+_1.pdf
+/TP Savoir plus Programmation Web N4.pdf

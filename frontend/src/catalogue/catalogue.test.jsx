@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import App from '../App.jsx'
+import { repondre } from '../../demo/api.js'
 import { fauxBackend } from '../test/fauxBackend.js'
 import { decrireChapitres } from './chapitres.js'
 import { examenDe } from './examens.js'
@@ -24,6 +25,21 @@ describe('Accueil', () => {
     expect(await screen.findByRole('heading', { name: 'Nouveau en 3e' })).toBeInTheDocument()
     expect(contenu().getByRole('link', { name: /La réciproque/ })).toHaveAttribute('href', expect.stringMatching(/^\/lecons\/\d+$/))
     expect(await contenu().findByRole('link', { name: /Physique-Chimie.*Chapitre 2 sur 5/ })).toBeInTheDocument()
+  })
+
+  it('associe une vidéo de démonstration directe à chaque leçon de l’accueil', () => {
+    const { corps } = repondre('GET', '/catalogue/accueil')
+    const prefixesAcceptes = [
+      'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/',
+      'https://archive.org/download/BigBuckBunny_124/Content/',
+      'https://test-videos.co.uk/vids/sintel/mp4/h264/720/',
+    ]
+
+    expect(corps.nouveautes).toHaveLength(9)
+    for (const lecon of corps.nouveautes) {
+      expect(prefixesAcceptes.some((prefixe) => lecon.urlVideo?.startsWith(prefixe))).toBe(true)
+      expect(lecon.urlVideo).toMatch(/\.mp4$/)
+    }
   })
 
   it('reste sans erreur pour un compte sans classe', async () => {
@@ -85,6 +101,12 @@ describe('Catalogue', () => {
 })
 
 describe('Matière et chapitre', () => {
+  it('transmet la leçon au lecteur depuis le chapitre', async () => {
+    ouvrir('/classes/4/matieres/406/chapitres/40601')
+    fireEvent.click(await screen.findByRole('link', { name: /Observer les plantes à fleurs/ }))
+    expect(await screen.findByRole('heading', { name: 'Observer les plantes à fleurs' })).toBeInTheDocument()
+  })
+
   it('montre où l’élève en est', async () => {
     ouvrir('/classes/4/matieres/400')
     expect(await screen.findByText('Tu en es au chapitre 4 sur 8.')).toBeInTheDocument()

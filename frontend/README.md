@@ -1,6 +1,6 @@
 # Interface de Savoir+
 
-React et Vite. Le module **Catalogue** est fait ; les autres modules ont leur place.
+React et Vite. Les modules **Catalogue** et **Visionnage** sont intégrés ; les autres modules ont leur place.
 
 ```bash
 npm install
@@ -16,6 +16,7 @@ npm run lint && npm test && npm run build
 |---|---|
 | `src/commun/` | `api.js` (tous les appels passent par lui), menu, en-tête, cartes, chargement, liste vide, erreurs |
 | `src/catalogue/` | Accueil, Catalogue, Matière, Chapitre |
+| `src/visionnage/` | Lecteur de leçon et styles propres à Visionnage |
 | `demo/` | Faux back end pour la démonstration et les tests. N'est pas dans le build. |
 | `public/miniatures/` | Images de leçons |
 
@@ -29,6 +30,23 @@ npm run lint && npm test && npm run build
 | Chapitre | `…/chapitres/:chapitreId` | les mêmes et `…/chapitres/{id}/lecons` |
 
 Toutes les pages lisent aussi `GET /api/profil` pour connaître la classe de l'élève. Un 401 affiche « Me connecter ».
+Le lecteur `/lecons/:id` reçoit la leçon depuis la carte du Catalogue ; il n'existe pas encore d'API de détail de leçon.
+
+## Visionnage (intégration provisoire)
+
+Depuis une carte du Catalogue, la route `/lecons/:id` affiche la vidéo, le titre, le contexte (matière et chapitre)
+et la description de la leçon transmise par la carte. Les liens des leçons dans un chapitre et les cartes d'accueil
+utilisent le même lecteur.
+
+En mode `npm run demo`, les neuf leçons mises en avant sur l’accueil ainsi que « Observer les plantes à fleurs »
+utilisent des clips de démonstration hébergés sur MDN, Archive.org et test-videos.co.uk ; ils peuvent ne pas
+correspondre au sujet. Les autres leçons sans URL affichent un message d'indisponibilité.
+
+La position de lecture est enregistrée provisoirement dans `localStorage`, sur cet appareil seulement. Elle n'est pas
+envoyée au back end et ne met donc pas à jour les barres de progression du Catalogue. En mode démo, les valeurs
+d'avancement du Catalogue sont des données de test indépendantes du lecteur. Une ouverture directe ou un rechargement
+de `/lecons/:id` ne recharge pas encore la leçon : la page attend les données transmises par le Catalogue. Le contrat
+API de détail et de progression, ainsi que le seed partagé avec le Catalogue, restent à définir.
 
 ## Champs facultatifs
 

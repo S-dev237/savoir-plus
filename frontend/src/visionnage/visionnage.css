@@ -1,0 +1,122 @@
+.visionnage-page {
+  display: block;
+  width: min(100%, 1120px);
+  justify-self: center;
+  padding: clamp(18px, 3.5vw, 44px);
+}
+
+.visionnage-lecon {
+  display: grid;
+  gap: clamp(18px, 2.5vw, 28px);
+}
+
+.visionnage-media {
+  display: grid;
+  gap: 12px;
+}
+
+.visionnage-media-entete {
+  display: flex;
+  align-items: center;
+}
+
+.visionnage-media-titre {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--noir);
+  font-weight: 700;
+}
+
+.visionnage-media-point {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.visionnage-lecteur {
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--noir);
+}
+
+.visionnage-lecteur video {
+  display: block;
+  width: 100%;
+  max-height: min(70vh, 640px);
+  aspect-ratio: 16 / 9;
+  background: var(--noir);
+}
+
+.visionnage-entete {
+  display: grid;
+  gap: 10px;
+}
+
+.visionnage-contexte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: var(--orange-texte);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.visionnage-entete h1 {
+  max-width: 25ch;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--orange-clair);
+  font-size: clamp(30px, 4.5vw, 44px);
+}
+
+.visionnage-resume {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--trait);
+}
+
+.visionnage-resume h2 {
+  color: var(--orange-texte);
+  font-size: 22px;
+}
+
+.visionnage-resume > p {
+  color: var(--gris-texte);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 72ch;
+}
+
+.visionnage-message {
+  display: grid;
+  gap: 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--orange);
+  color: var(--orange-texte);
+}
+
+.visionnage-message--erreur {
+  border-left-color: #a32121;
+  color: #a32121;
+}
+
+.visionnage-retour {
+  width: fit-content;
+  color: var(--orange-texte);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .visionnage-page {
+    padding: 16px 16px 28px;
+  }
+
+  .visionnage-lecon {
+    gap: 18px;
+  }
+}

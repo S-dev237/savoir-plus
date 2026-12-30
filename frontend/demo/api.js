@@ -56,7 +56,7 @@ function chapitre(id, { titre, lecons }, ordre, nomMatiere) {
     id,
     titre,
     ordre,
-    lecons: lecons.map(([titreLecon, dureeS, vue, miniature, , description], i) => ({
+    lecons: lecons.map(([titreLecon, dureeS, vue, miniature, , description, urlVideo], i) => ({
       id: id * 100 + i,
       titre: titreLecon ?? `${titre}, partie ${i + 1}`,
       miniature: miniature ? `/miniatures/${miniature}.svg` : null,
@@ -67,6 +67,7 @@ function chapitre(id, { titre, lecons }, ordre, nomMatiere) {
       positionS: vue === 1 ? 0 : Math.round(dureeS * vue),
       terminee: vue === 1,
       description,
+      urlVideo,
       tailleOctets: dureeS * OCTETS_PAR_SECONDE,
     })),
   }
@@ -108,7 +109,7 @@ function nouveautes() {
     })
 }
 
-const FACULTATIFS = ['fil', 'numero', 'positionS', 'terminee', 'description', 'tailleOctets']
+const FACULTATIFS = ['fil', 'numero', 'positionS', 'terminee', 'description', 'tailleOctets', 'urlVideo']
 
 // contratSeul : retire les champs facultatifs, pour voir l'interface avec le strict minimum promis par le contrat.
 export function repondre(methode, chemin, { contratSeul = false } = {}) {

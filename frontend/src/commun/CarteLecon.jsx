@@ -11,7 +11,7 @@ export default function CarteLecon({ lecon, action }) {
   const etat = etatLecon(lecon)
   return (
     <article className="carte">
-      <Link className="carte-lien" to={`/lecons/${lecon.id}`}>
+      <Link className="carte-lien" to={`/lecons/${lecon.id}`} state={{ lecon }}>
         <span className="carte-image">
           <Vignette miniature={lecon.miniature} matiere={lecon.matiere} />
           <Fil {...filDeLecon(lecon)} taille="petite" />
